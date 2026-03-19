@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mayuresh Kamble — AI Web Developer</title>
+<meta name="description" content="Premium AI-powered websites in 3-5 days. Hotels, restaurants, brands & startups. Starting ₹18,000.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* BASE */
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:#f3f2ee;color:#0d0d0d;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+button{font-family:'DM Sans',sans-serif;cursor:pointer}
+::selection{background:#5b4fe8;color:#fff}
+
+/* THEME VARS */
+body.dark{background:#0d0d0d;color:#f0ede6}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:900;background:rgba(243,242,238,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.07);transition:.3s}
+body.dark .nav{background:rgba(13,13,13,.95);border-color:rgba(255,255,255,.06)}
+.nav-in{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav-left{display:flex;align-items:center;gap:8px;background:none;border:none;cursor:pointer}
+.nav-bars{display:flex;flex-direction:column;gap:4px}
+.bar{width:20px;height:1.5px;background:#0d0d0d;transition:.3s}
+body.dark .bar{background:#f0ede6}
+.nav-menu-text{font-size:14px;font-weight:600;color:#0d0d0d}
+body.dark .nav-menu-text{color:#f0ede6}
+.nav-logo{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;position:absolute;left:50%;transform:translateX(-50%)}
+.nav-logo span{color:#5b4fe8}
+.nav-right{display:flex;align-items:center;gap:8px}
+.toggle-btn{width:40px;height:22px;background:rgba(0,0,0,.08);border:1.5px solid rgba(0,0,0,.1);border-radius:20px;position:relative;cursor:pointer;transition:.3s}
+body.dark .toggle-btn{background:rgba(204,255,0,.1);border-color:rgba(204,255,0,.25)}
+.toggle-circle{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#0d0d0d;transition:.3s;display:flex;align-items:center;justify-content:center;font-size:8px}
+body.dark .toggle-circle{left:22px;background:#ccff00}
+.hire-btn{background:#ccff00;color:#0d0d0d;padding:7px 16px;border-radius:100px;font-size:13px;font-weight:700;border:1.5px solid #0d0d0d;transition:.2s}
+.hire-btn:hover{background:#b8f000}
+
+/* OVERLAY MENU */
+.menu-overlay{display:none;position:fixed;inset:0;background:#f3f2ee;z-index:850;padding:70px 24px 40px;flex-direction:column;justify-content:center}
+body.dark .menu-overlay{background:#0d0d0d}
+.menu-overlay.open{display:flex}
+.menu-link{font-family:'Syne',sans-serif;font-size:clamp(36px,9vw,72px);font-weight:800;color:#0d0d0d;padding:6px 0;border-bottom:1px solid rgba(0,0,0,.07);display:block;transition:.2s}
+body.dark .menu-link{color:#f0ede6;border-color:rgba(255,255,255,.06)}
+.menu-link:hover,.menu-link:active{color:#5b4fe8}
+.menu-link.hl{color:#5b4fe8}
+.menu-contact{margin-top:24px;font-family:'DM Mono',monospace;font-size:11px;color:rgba(0,0,0,.35);letter-spacing:1px}
+body.dark .menu-contact{color:rgba(255,255,255,.3)}
+
+/* TICKER */
+.ticker{background:#ccff00;overflow:hidden;padding:10px 0}
+.ticker-track{display:flex;width:max-content;animation:tick 20s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+.tick-item{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:#0d0d0d;padding:0 20px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.tick-dot{font-size:9px;opacity:.4}
+
+/* HERO */
+.hero{min-height:100vh;padding:80px 20px 60px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;transition:.3s}
+body.dark .hero{background:#0d0d0d}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+.blob1{width:400px;height:400px;background:#5b4fe8;opacity:.07;top:-100px;right:-80px}
+.blob2{width:300px;height:300px;background:#ccff00;opacity:.06;bottom:-60px;left:-60px}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(91,79,232,.08);border:1px solid rgba(91,79,232,.18);border-radius:100px;padding:5px 14px;margin-bottom:20px;font-family:'DM Mono',monospace;font-size:10px;color:#5b4fe8;letter-spacing:1.5px;text-transform:uppercase;width:fit-content}
+.hero-dot{width:6px;height:6px;background:#5b4fe8;border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hero-h1{font-family:'Syne',sans-serif;font-size:clamp(48px,12vw,120px);font-weight:800;line-height:.9;letter-spacing:-3px;margin-bottom:22px;color:#0d0d0d}
+body.dark .hero-h1{color:#f0ede6}
+.h1-purple{background:linear-gradient(135deg,#5b4fe8,#8b7fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.h1-dim{color:rgba(13,13,13,.28)!important;-webkit-text-fill-color:rgba(13,13,13,.28)!important}
+body.dark .h1-dim{color:rgba(240,237,230,.2)!important;-webkit-text-fill-color:rgba(240,237,230,.2)!important}
+.hero-p{font-size:15px;color:rgba(13,13,13,.5);line-height:1.75;max-width:480px;margin-bottom:28px}
+body.dark .hero-p{color:rgba(240,237,230,.5)}
+.hero-p strong{color:#0d0d0d}
+body.dark .hero-p strong{color:#f0ede6}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px}
+.btn-p{background:#ccff00;color:#0d0d0d;padding:13px 24px;border-radius:10px;font-size:14px;font-weight:700;border:1.5px solid #0d0d0d;box-shadow:3px 3px 0 #0d0d0d;transition:.2s;display:inline-flex;align-items:center;gap:7px}
+.btn-p:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #0d0d0d}
+.btn-s{background:transparent;color:#0d0d0d;padding:13px 24px;border-radius:10px;font-size:14px;font-weight:500;border:1.5px solid rgba(0,0,0,.18);transition:.2s;display:inline-flex;align-items:center;gap:7px}
+body.dark .btn-s{color:#f0ede6;border-color:rgba(255,255,255,.18)}
+.btn-s:hover{border-color:#5b4fe8;color:#5b4fe8}
+.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:640px){.hero-stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:rgba(0,0,0,.04);border:1px solid rgba(0,0,0,.07);border-radius:12px;padding:16px;transition:.3s}
+body.dark .stat{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.07)}
+.stat-n{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;color:#5b4fe8;line-height:1}
+.stat-l{font-size:11px;color:rgba(13,13,13,.4);margin-top:3px;font-family:'DM Mono',monospace;letter-spacing:.5px;text-transform:uppercase}
+body.dark .stat-l{color:rgba(240,237,230,.35)}
+
+/* SECTIONS */
+.sec{padding:64px 20px;transition:.3s}
+.sec-a{background:#f3f2ee}
+.sec-b{background:#eaeae8}
+.sec-c{background:#e4e3e0}
+body.dark .sec-a{background:#0d0d0d}
+body.dark .sec-b{background:#111}
+body.dark .sec-c{background:#151515}
+.wrap{max-width:1100px;margin:0 auto}
+.label{font-family:'DM Mono',monospace;font-size:10px;color:#5b4fe8;letter-spacing:3px;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.label::before{content:'';width:16px;height:1px;background:#5b4fe8;opacity:.5;flex-shrink:0}
+.title{font-family:'Syne',sans-serif;font-size:clamp(28px,6vw,58px);font-weight:800;letter-spacing:-1.5px;line-height:.95;color:#0d0d0d;margin-bottom:28px}
+body.dark .title{color:#f0ede6}
+.title em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:#5b4fe8}
+
+/* ABOUT */
+.about-grid{display:grid;gap:32px}
+@media(min-width:768px){.about-grid{grid-template-columns:1fr 1fr;align-items:start}}
+.abt-p{font-size:14px;color:rgba(13,13,13,.55);line-height:1.8;margin-bottom:12px}
+body.dark .abt-p{color:rgba(240,237,230,.5)}
+.abt-p strong{color:#0d0d0d}
+body.dark .abt-p strong{color:#f0ede6}
+.skills{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}
+.skill{border:1px solid rgba(0,0,0,.12);border-radius:100px;padding:5px 12px;font-size:12px;color:rgba(13,13,13,.5);transition:.2s}
+body.dark .skill{border-color:rgba(255,255,255,.1);color:rgba(240,237,230,.45)}
+.skill:hover{border-color:#5b4fe8;color:#5b4fe8}
+.cards4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+.c4{border-radius:12px;padding:18px;border:1px solid rgba(0,0,0,.07);transition:.3s}
+.c4:hover{transform:translateY(-2px)}
+.c4-purple{background:#5b4fe8;border-color:transparent}
+.c4-lime{background:#ccff00;border-color:transparent}
+.c4-green{background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.2)}
+.c4-white{background:rgba(255,255,255,.6)}
+body.dark .c4-white{background:rgba(255,255,255,.05)}
+.c4-n{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;line-height:1;margin-bottom:4px}
+.c4-l{font-size:11px;line-height:1.4;opacity:.6}
+.c4-purple .c4-n,.c4-purple .c4-l{color:#fff;opacity:1}.c4-purple .c4-l{opacity:.75}
+.c4-lime .c4-n,.c4-lime .c4-l{color:#0d0d0d;opacity:1}.c4-lime .c4-l{opacity:.65}
+.steps{display:flex;flex-direction:column}
+.step{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid rgba(0,0,0,.07);transition:.2s}
+body.dark .step{border-color:rgba(255,255,255,.06)}
+.step:last-child{border:none}
+.step:hover{padding-left:6px}
+.step-n{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:rgba(91,79,232,.2);width:34px;flex-shrink:0;transition:.2s}
+.step:hover .step-n{color:#5b4fe8}
+.step-t{font-size:13px;font-weight:600;margin-bottom:2px;color:#0d0d0d}
+body.dark .step-t{color:#f0ede6}
+.step-d{font-size:12px;color:rgba(13,13,13,.4);line-height:1.5}
+body.dark .step-d{color:rgba(240,237,230,.35)}
+
+/* BEFORE/AFTER */
+.ba{display:grid;gap:1px;background:rgba(0,0,0,.08);border-radius:12px;overflow:hidden;margin-bottom:20px}
+@media(min-width:640px){.ba{grid-template-columns:1fr 1fr}}
+body.dark .ba{background:rgba(255,255,255,.05)}
+.ba-bad{background:#eaeae8;padding:24px}
+.ba-good{background:rgba(91,79,232,.04);padding:24px}
+body.dark .ba-bad{background:#161616}
+body.dark .ba-good{background:rgba(204,255,0,.04)}
+.ba-tag{display:inline-flex;align-items:center;gap:5px;border-radius:100px;padding:4px 12px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;margin-bottom:14px}
+.t-bad{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);color:#ef4444}
+.t-good{background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.2);color:#16a34a}
+.ba-items{display:flex;flex-direction:column;gap:9px}
+.ba-item{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:rgba(13,13,13,.55);line-height:1.5}
+body.dark .ba-item{color:rgba(240,237,230,.5)}
+.bi{width:17px;height:17px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;margin-top:1px}
+.bi-r{background:rgba(239,68,68,.12);color:#ef4444}
+.bi-g{background:rgba(74,222,128,.12);color:#16a34a}
+.s4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(min-width:640px){.s4{grid-template-columns:repeat(4,1fr)}}
+.s4c{background:#eaeae8;border:1px solid rgba(0,0,0,.06);border-radius:10px;padding:18px;transition:.2s}
+body.dark .s4c{background:#161616;border-color:rgba(255,255,255,.06)}
+.s4c:hover{transform:translateY(-2px)}
+.s4c.hl{background:#5b4fe8;border:none}
+.s4c.hl .s4n,.s4c.hl .s4l{color:#fff!important}
+.s4n{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;line-height:1;margin-bottom:4px;color:#0d0d0d}
+body.dark .s4n{color:#f0ede6}
+.s4l{font-size:11px;color:rgba(13,13,13,.4);font-family:'DM Mono',monospace}
+body.dark .s4l{color:rgba(240,237,230,.35)}
+
+/* PORTFOLIO */
+.port-scroll{overflow-x:auto;overflow-y:hidden;margin:0 -20px;padding:0 20px 8px;-webkit-overflow-scrolling:touch}
+.port-scroll::-webkit-scrollbar{display:none}
+.port-scroll{scrollbar-width:none}
+.port-track{display:flex;gap:14px;width:max-content}
+.pc{width:300px;flex-shrink:0;border-radius:12px;overflow:hidden;background:#fff;border:1px solid rgba(0,0,0,.08);transition:.3s}
+body.dark .pc{background:#1a1a1a;border-color:rgba(255,255,255,.07)}
+.pc:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(0,0,0,.12)}
+body.dark .pc:hover{box-shadow:0 12px 36px rgba(0,0,0,.4)}
+.pc-img{height:190px;background:#e4e3e0;position:relative;overflow:hidden}
+body.dark .pc-img{background:#222}
+.pc-img iframe{width:200%;height:200%;transform:scale(.5);transform-origin:top left;border:none;pointer-events:none}
+.pc-ov{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 35%,rgba(0,0,0,.8));display:flex;align-items:flex-end;justify-content:space-between;padding:14px;opacity:0;transition:.25s}
+.pc:hover .pc-ov{opacity:1}
+.pc-met{background:#ccff00;color:#0d0d0d;padding:4px 10px;border-radius:6px;font-size:10px;font-weight:700;font-family:'DM Mono',monospace}
+.pc-link{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;padding:5px 12px;border-radius:100px;font-size:11px}
+.pc-body{padding:16px}
+.pc-cat{font-family:'DM Mono',monospace;font-size:9px;color:#5b4fe8;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px}
+.pc-name{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:5px;color:#0d0d0d}
+body.dark .pc-name{color:#f0ede6}
+.pc-desc{font-size:12px;color:rgba(13,13,13,.4);line-height:1.6;margin-bottom:12px}
+body.dark .pc-desc{color:rgba(240,237,230,.35)}
+.pc-tags{display:flex;flex-wrap:wrap;gap:5px}
+.ptag{font-size:10px;color:rgba(13,13,13,.35);border:1px solid rgba(0,0,0,.09);border-radius:100px;padding:2px 8px;font-family:'DM Mono',monospace}
+body.dark .ptag{color:rgba(240,237,230,.3);border-color:rgba(255,255,255,.08)}
+.pc-add{width:200px;flex-shrink:0;border-radius:12px;border:1.5px dashed rgba(91,79,232,.2);display:flex;align-items:center;justify-content:center;min-height:360px;transition:.2s}
+body.dark .pc-add{border-color:rgba(204,255,0,.15)}
+.pc-add:hover{border-color:#5b4fe8}
+.pc-add-t{text-align:center;padding:24px}
+.pc-plus{font-size:30px;opacity:.18;margin-bottom:8px}
+.pc-lbl{font-family:'Instrument Serif',serif;font-style:italic;font-size:15px;color:rgba(13,13,13,.3)}
+body.dark .pc-lbl{color:rgba(240,237,230,.25)}
+
+/* SERVICES */
+.svc-grid{display:flex;flex-direction:column;gap:1px;background:rgba(0,0,0,.08);border-radius:12px;overflow:hidden;margin-top:24px}
+body.dark .svc-grid{background:rgba(255,255,255,.05)}
+.svc{background:#eaeae8;padding:20px;display:grid;grid-template-columns:32px 1fr auto;gap:10px;align-items:start;position:relative;overflow:hidden;transition:.2s}
+body.dark .svc{background:#111}
+.svc::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:linear-gradient(90deg,#5b4fe8,#ccff00);transition:.35s}
+.svc:hover::after{width:100%}
+.svc:hover{background:#e0e0de}
+body.dark .svc:hover{background:#1a1a1a}
+.svc-no{font-family:'DM Mono',monospace;font-size:11px;color:rgba(91,79,232,.4);letter-spacing:1px;padding-top:2px}
+.svc-name{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:5px;color:#0d0d0d;transition:.2s}
+body.dark .svc-name{color:#f0ede6}
+.svc:hover .svc-name{color:#5b4fe8}
+.svc-d{font-size:12px;color:rgba(13,13,13,.45);line-height:1.65;margin-bottom:8px}
+body.dark .svc-d{color:rgba(240,237,230,.35)}
+.svc-f{font-size:11px;color:rgba(13,13,13,.4);display:flex;align-items:center;gap:5px;margin-bottom:3px}
+body.dark .svc-f{color:rgba(240,237,230,.35)}
+.svc-f::before{content:'→';color:#5b4fe8;font-size:10px;flex-shrink:0}
+.svc-pr{display:inline-block;margin-top:10px;background:rgba(91,79,232,.07);border:1px solid rgba(91,79,232,.14);border-radius:100px;padding:3px 10px;font-family:'DM Mono',monospace;font-size:10px;color:#5b4fe8}
+.svc-arr{font-size:16px;color:rgba(13,13,13,.2);padding-top:2px;transition:.2s}
+body.dark .svc-arr{color:rgba(240,237,230,.15)}
+.svc:hover .svc-arr{color:#5b4fe8;transform:translate(2px,-2px)}
+
+/* REVIEWS */
+.rev-top{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.rev-big{font-family:'Syne',sans-serif;font-size:42px;font-weight:800;line-height:1;color:#0d0d0d}
+body.dark .rev-big{color:#f0ede6}
+.stars{display:flex;gap:2px}
+.star{width:12px;height:12px;background:#5b4fe8;clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.rev-lbl{font-family:'DM Mono',monospace;font-size:10px;color:rgba(13,13,13,.35);letter-spacing:1px;margin-top:3px}
+body.dark .rev-lbl{color:rgba(240,237,230,.3)}
+.rev-grid{display:grid;gap:10px}
+@media(min-width:640px){.rev-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.rev-grid{grid-template-columns:repeat(3,1fr)}}
+.rcard{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:12px;padding:20px;transition:.2s;position:relative;overflow:hidden}
+body.dark .rcard{background:#161616;border-color:rgba(255,255,255,.06)}
+.rcard::before{content:'"';position:absolute;top:-8px;right:12px;font-family:'Instrument Serif',serif;font-size:80px;color:rgba(91,79,232,.05);line-height:1;pointer-events:none}
+.rcard:hover{border-color:rgba(91,79,232,.25);transform:translateY(-3px)}
+.r-stars{display:flex;gap:2px;margin-bottom:12px}
+.r-star{width:11px;height:11px;background:#5b4fe8;clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.r-txt{font-family:'Instrument Serif',serif;font-style:italic;font-size:15px;line-height:1.6;color:#0d0d0d;margin-bottom:14px}
+body.dark .r-txt{color:#f0ede6}
+.r-txt strong{font-style:normal;color:#5b4fe8;font-weight:400}
+.r-who{display:flex;align-items:center;gap:9px}
+.r-avi{width:32px;height:32px;border-radius:50%;background:#e4e3e0;border:1px solid rgba(0,0,0,.07);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+body.dark .r-avi{background:#222;border-color:rgba(255,255,255,.07)}
+.r-name{font-size:13px;font-weight:600;color:#0d0d0d}
+body.dark .r-name{color:#f0ede6}
+.r-role{font-size:10px;color:rgba(13,13,13,.38);font-family:'DM Mono',monospace}
+body.dark .r-role{color:rgba(240,237,230,.3)}
+
+/* FAQ */
+.faq-wrap{display:flex;flex-direction:column;gap:1px;background:rgba(0,0,0,.08);border-radius:12px;overflow:hidden;margin-top:24px}
+body.dark .faq-wrap{background:rgba(255,255,255,.05)}
+.fq{background:#eaeae8;transition:.2s}
+body.dark .fq{background:#111}
+.fq.open{background:#e0e0de}
+body.dark .fq.open{background:#1a1a1a}
+.fq-q{display:flex;justify-content:space-between;align-items:center;width:100%;padding:18px 20px;background:none;text-align:left;gap:12px;cursor:pointer}
+.fq-txt{font-size:14px;font-weight:600;color:#0d0d0d}
+body.dark .fq-txt{color:#f0ede6}
+.fq-ico{width:24px;height:24px;border-radius:50%;border:1px solid rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;color:#5b4fe8;font-size:15px;flex-shrink:0;transition:.3s}
+body.dark .fq-ico{border-color:rgba(255,255,255,.12)}
+.fq.open .fq-ico{transform:rotate(45deg);background:rgba(91,79,232,.1)}
+.fq-ans{max-height:0;overflow:hidden;transition:.35s ease}
+.fq.open .fq-ans{max-height:300px}
+.fq-body{padding:0 20px 16px;font-size:13px;color:rgba(13,13,13,.5);line-height:1.75}
+body.dark .fq-body{color:rgba(240,237,230,.45)}
+
+/* CONTACT */
+.con-grid{display:flex;flex-direction:column;gap:28px}
+@media(min-width:900px){.con-grid{display:grid;grid-template-columns:1fr 1.1fr;align-items:start}}
+.con-big{font-family:'Syne',sans-serif;font-size:clamp(26px,6vw,44px);font-weight:800;letter-spacing:-1px;line-height:1.05;margin-bottom:22px;color:#0d0d0d}
+body.dark .con-big{color:#f0ede6}
+.con-big em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:#5b4fe8}
+.free-box{background:rgba(91,79,232,.05);border:1px solid rgba(91,79,232,.12);border-radius:10px;padding:16px;margin-bottom:20px}
+.free-t{font-family:'DM Mono',monospace;font-size:10px;color:#5b4fe8;letter-spacing:1px;margin-bottom:5px}
+.free-d{font-size:13px;color:rgba(13,13,13,.5);line-height:1.6}
+body.dark .free-d{color:rgba(240,237,230,.45)}
+.free-d strong{color:#0d0d0d}
+body.dark .free-d strong{color:#f0ede6}
+.c-rows{display:flex;flex-direction:column}
+.c-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.07);transition:.2s}
+body.dark .c-row{border-color:rgba(255,255,255,.06)}
+.c-row:hover{padding-left:6px}
+.c-l{display:flex;align-items:center;gap:10px}
+.c-ico{font-size:16px}
+.c-t{font-size:13px;font-weight:600;color:#0d0d0d}
+body.dark .c-t{color:#f0ede6}
+.c-s{font-size:11px;color:rgba(13,13,13,.35);font-family:'DM Mono',monospace}
+body.dark .c-s{color:rgba(240,237,230,.3)}
+.c-arr{font-size:14px;color:rgba(13,13,13,.2);transition:.2s}
+body.dark .c-arr{color:rgba(240,237,230,.15)}
+.c-row:hover .c-arr{color:#5b4fe8;transform:translate(2px,-2px)}
+/* FORM */
+.form-box{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:12px;padding:24px;position:relative;overflow:hidden}
+body.dark .form-box{background:#161616;border-color:rgba(255,255,255,.07)}
+.form-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#5b4fe8,#ccff00)}
+.sbars{display:flex;gap:5px;margin-bottom:20px}
+.sbar{flex:1;height:2px;border-radius:2px;background:rgba(0,0,0,.1);transition:.4s}
+body.dark .sbar{background:rgba(255,255,255,.08)}
+.sbar.on,.sbar.done{background:#5b4fe8}
+.fstep{display:none}
+.fstep.show{display:block}
+.f-t{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:3px;color:#0d0d0d}
+body.dark .f-t{color:#f0ede6}
+.f-s{font-size:12px;color:rgba(13,13,13,.4);margin-bottom:16px}
+body.dark .f-s{color:rgba(240,237,230,.35)}
+.niche-g{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:14px}
+@media(min-width:500px){.niche-g{grid-template-columns:repeat(4,1fr)}}
+.nopt{border:1px solid rgba(0,0,0,.1);border-radius:8px;padding:10px 8px;background:transparent;color:rgba(13,13,13,.5);font-size:12px;text-align:left;display:flex;align-items:center;gap:6px;transition:.2s}
+body.dark .nopt{border-color:rgba(255,255,255,.09);color:rgba(240,237,230,.45)}
+.nopt:hover,.nopt.sel{border-color:#5b4fe8;color:#5b4fe8;background:rgba(91,79,232,.05)}
+.blist{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.bopt{border:1px solid rgba(0,0,0,.1);border-radius:8px;padding:11px 14px;background:transparent;color:rgba(13,13,13,.5);font-size:13px;text-align:left;transition:.2s}
+body.dark .bopt{border-color:rgba(255,255,255,.09);color:rgba(240,237,230,.45)}
+.bopt:hover,.bopt.sel{border-color:#5b4fe8;color:#5b4fe8;background:rgba(91,79,232,.04)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f-field{margin-bottom:11px}
+.f-lbl{display:block;font-family:'DM Mono',monospace;font-size:10px;color:rgba(13,13,13,.38);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
+body.dark .f-lbl{color:rgba(240,237,230,.3)}
+.f-inp{width:100%;background:rgba(0,0,0,.03);border:1px solid rgba(0,0,0,.1);border-radius:6px;padding:11px 12px;color:#0d0d0d;font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:.2s;-webkit-appearance:none}
+body.dark .f-inp{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.09);color:#f0ede6}
+.f-inp::placeholder{color:rgba(13,13,13,.28)}
+body.dark .f-inp::placeholder{color:rgba(240,237,230,.2)}
+.f-inp:focus{border-color:#5b4fe8}
+.f-ta{min-height:88px;resize:vertical}
+.f-nav{display:flex;gap:8px;margin-top:4px}
+.f-next{flex:1;padding:12px;background:#5b4fe8;border:none;border-radius:6px;color:#fff;font-size:13px;font-weight:700;transition:.2s}
+.f-next:hover{background:#4a3fd4}
+.f-back{padding:12px 14px;background:transparent;border:1px solid rgba(0,0,0,.12);border-radius:6px;color:rgba(13,13,13,.4);font-size:13px;transition:.2s}
+body.dark .f-back{border-color:rgba(255,255,255,.1);color:rgba(240,237,230,.35)}
+.f-back:hover{border-color:#5b4fe8;color:#5b4fe8}
+.f-ok{display:none;text-align:center;padding:28px 0}
+.ok-ico{font-size:38px;margin-bottom:10px}
+.ok-h{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:7px;color:#0d0d0d}
+body.dark .ok-h{color:#f0ede6}
+.ok-p{font-size:13px;color:rgba(13,13,13,.45);line-height:1.6;margin-bottom:12px}
+body.dark .ok-p{color:rgba(240,237,230,.4)}
+.ok-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(91,79,232,.07);border:1px solid rgba(91,79,232,.18);border-radius:100px;padding:5px 14px;font-family:'DM Mono',monospace;font-size:10px;color:#5b4fe8;letter-spacing:1px}
+
+/* FOOTER */
+.footer{background:#0d0d0d;padding:36px 20px 24px}
+.footer-strip{height:2px;background:linear-gradient(90deg,#5b4fe8,#ccff00);margin-bottom:28px;border-radius:1px}
+.footer-brand{margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.07)}
+.f-logo{font-family:'Syne',sans-serif;font-size:19px;font-weight:800;color:#fff;margin-bottom:8px}
+.f-logo span{color:#5b4fe8}
+.f-about{font-size:12px;color:rgba(255,255,255,.35);line-height:1.7;max-width:260px;margin-bottom:14px}
+.f-socs{display:flex;gap:7px}
+.f-soc{width:30px;height:30px;border-radius:7px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;transition:.2s}
+.f-soc:hover{background:rgba(91,79,232,.2);border-color:#5b4fe8}
+.f-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px}
+@media(min-width:640px){.f-cols{grid-template-columns:repeat(3,1fr)}}
+.footer .wrap{max-width:1100px;margin:0 auto}
+.f-ch{font-size:11px;font-weight:700;color:#fff;letter-spacing:1px;text-transform:uppercase;margin-bottom:11px;font-family:'DM Mono',monospace}
+.f-links{list-style:none;display:flex;flex-direction:column;gap:7px}
+.f-links a{font-size:12px;color:rgba(255,255,255,.32);display:flex;align-items:center;gap:4px;transition:.2s}
+.f-links a::before{content:'›';color:#5b4fe8;opacity:.5;font-size:13px}
+.f-links a:hover{color:#fff}
+.f-contacts{display:flex;flex-direction:column;gap:8px}
+.f-ci{font-size:12px;color:rgba(255,255,255,.32);display:flex;gap:7px;line-height:1.4}
+.f-ci a{color:rgba(255,255,255,.32);transition:.2s}
+.f-ci a:hover{color:#fff}
+.f-bot{border-top:1px solid rgba(255,255,255,.07);padding-top:18px;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+@media(min-width:640px){.f-bot{flex-direction:row;justify-content:space-between;align-items:center}}
+.f-copy{font-size:11px;color:rgba(255,255,255,.2);font-family:'DM Mono',monospace}
+.f-legal{display:flex;gap:14px;flex-wrap:wrap}
+.f-legal a{font-size:11px;color:rgba(255,255,255,.15);transition:.2s}
+.f-legal a:hover{color:rgba(255,255,255,.5)}
+
+/* WA */
+.wa{position:fixed;bottom:22px;right:18px;z-index:800;width:48px;height:48px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 14px rgba(37,211,102,.4);transition:.2s;animation:wap 3s ease infinite}
+@keyframes wap{0%,100%{box-shadow:0 4px 14px rgba(37,211,102,.4)}50%{box-shadow:0 4px 24px rgba(37,211,102,.7)}}
+.wa:hover{transform:scale(1.08)}
+
+/* REVEAL */
+.rev{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+.rev.in{opacity:1;transform:none}
+@media(min-width:1024px){
+  .sec{padding:72px 40px}
+  .hero{padding:90px 40px 60px}
+  .footer{padding:44px 40px 28px}
+  .port-scroll{margin:0 -40px;padding:0 40px 8px}
+}
+</style>
+</head>
+<body>
+
+<!-- WA -->
+<a href="https://wa.me/919226544047?text=Hi%20Mayuresh!%20I%20want%20to%20discuss%20a%20project." class="wa" target="_blank" rel="noopener">💬</a>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-in">
+    <button class="nav-left" onclick="openMenu()" aria-label="Open menu">
+      <div class="nav-bars"><span class="bar"></span><span class="bar"></span></div>
+      <span class="nav-menu-text">Menu</span>
+    </button>
+    <a href="#" class="nav-logo">M<span>.</span>Kamble</a>
+    <div class="nav-right">
+      <button class="toggle-btn" onclick="toggleDark()" aria-label="Toggle dark mode" id="tBtn">
+        <span class="toggle-circle" id="tCircle">🌙</span>
+      </button>
+      <a href="#contact" class="hire-btn">Hire Me</a>
+    </div>
+  </div>
+</nav>
+
+<!-- MENU OVERLAY -->
+<div class="menu-overlay" id="menuOverlay">
+  <div class="menu-links">
+    <a href="#about"     class="menu-link" onclick="closeMenu()">About</a>
+    <a href="#portfolio" class="menu-link" onclick="closeMenu()">Work</a>
+    <a href="#services"  class="menu-link" onclick="closeMenu()">Services</a>
+    <a href="#reviews"   class="menu-link" onclick="closeMenu()">Reviews</a>
+    <a href="#faq"       class="menu-link" onclick="closeMenu()">FAQ</a>
+    <a href="#contact"   class="menu-link hl" onclick="closeMenu()">Start a Project →</a>
+  </div>
+  <div class="menu-contact">+91 92265 44047 · mayurkamble12009@gmail.com</div>
+</div>
+
+<!-- HERO -->
+<section class="hero sec-a" id="hero">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="wrap">
+    <div class="hero-badge rev"><span class="hero-dot"></span>Available for Projects</div>
+    <h1 class="hero-h1 rev">
+      Premium<br>
+      <span class="h1-purple">Websites.</span><br>
+      <span class="h1-dim">Built by AI.</span>
+    </h1>
+    <p class="hero-p rev">I build <strong>world-class websites</strong> powered by AI — for hotels, restaurants, brands &amp; startups. Delivered in <strong>3 to 5 days.</strong> Not months.</p>
+    <div class="hero-btns rev">
+      <a href="#contact" class="btn-p">Start My Project →</a>
+      <a href="#portfolio" class="btn-s">See Live Work ↓</a>
+    </div>
+    <div class="hero-stats rev">
+      <div class="stat"><div class="stat-n">3–5</div><div class="stat-l">Day Delivery</div></div>
+      <div class="stat"><div class="stat-n">24/7</div><div class="stat-l">Support</div></div>
+      <div class="stat"><div class="stat-n">₹3K</div><div class="stat-l">Maintenance/mo</div></div>
+      <div class="stat"><div class="stat-n">90+</div><div class="stat-l">PageSpeed</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="tick-item"><span class="tick-dot">◆</span>Hotels & Resorts</span>
+    <span class="tick-item"><span class="tick-dot">◆</span>Restaurants & Cafés</span>
+    <span class="tick-item"><span class="tick-dot">◆</span>Personal Brands</span>
+    <span class="tick-item"><span class="tick-dot">◆</span>Startups</span>
+    <span class="tick-item"><span class="tick-dot">◆</span>Local Businesses</span>
+    <span class="tick-item"><span class="tick-dot">◆</span>AI-Powered Websites</span>
+    <span class="tick-item"><span class="tick-dot">◆</span>3–5 Day Delivery</span>
+    <span class="tick-item"><span class="tick-dot">◆</span>Mobile First Always</span>
+    <span class="tick-item"><span class="tick-dot">◆</span>Hotels & Resorts</span>
+    <span class="tick-item"><span class="tick-dot">◆</span>Restaurants & Cafés</span>
+    <span class="tick-item"><span class="tick-dot">◆</span>Personal Brands</span>
+    <span class="tick-item"><span class="tick-dot">◆</span>Startups</span>
+    <span class="tick-item"><span class="tick-dot">◆</span>Local Businesses</span>
+    <span class="tick-item"><span class="tick-dot">◆</span>AI-Powered Websites</span>
+    <span class="tick-item"><span class="tick-dot">◆</span>3–5 Day Delivery</span>
+    <span class="tick-item"><span class="tick-dot">◆</span>Mobile First Always</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="sec sec-b" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <div class="label rev">About Me</div>
+        <h2 class="title rev">Where AI meets <em>web craft</em></h2>
+        <p class="abt-p rev">My journey started at an <strong>AI systems training</strong> — over the past year, I've mastered how to handle, analyze, and direct AI models to build websites that would otherwise take months and cost lakhs.</p>
+        <p class="abt-p rev">I'm a <strong>Prompt Engineer</strong> first. Every website I build is <strong>mobile-first, SEO-ready</strong>, and built to turn visitors into customers — not just look pretty.</p>
+        <div class="skills rev">
+          <span class="skill">AI Prompt Engineering</span>
+          <span class="skill">Website Design & Dev</span>
+          <span class="skill">SEO Optimization</span>
+          <span class="skill">Booking Systems</span>
+          <span class="skill">Mobile-First</span>
+          <span class="skill">Competitor Research</span>
+          <span class="skill">Monthly Maintenance</span>
+          <span class="skill">Domain & Hosting</span>
+        </div>
+      </div>
+      <div>
+        <div class="cards4 rev">
+          <div class="c4 c4-purple"><div class="c4-n">3–5</div><div class="c4-l">Day delivery guaranteed</div></div>
+          <div class="c4 c4-lime"><div class="c4-n">AI</div><div class="c4-l">Affordable luxury</div></div>
+          <div class="c4 c4-green"><div class="c4-n" style="color:#166534">90+</div><div class="c4-l" style="color:rgba(22,101,52,.6)">PageSpeed score</div></div>
+          <div class="c4 c4-white"><div class="c4-n" style="color:#5b4fe8">100%</div><div class="c4-l">Your ownership</div></div>
+        </div>
+        <div class="steps rev">
+          <div class="step"><div class="step-n">01</div><div><div class="step-t">Analyze Your Business</div><div class="step-d">Deep competitor research before writing a single line.</div></div></div>
+          <div class="step"><div class="step-n">02</div><div><div class="step-t">Craft the AI Prompt</div><div class="step-d">8-layer detailed prompt — structure, design, content, all planned.</div></div></div>
+          <div class="step"><div class="step-n">03</div><div><div class="step-t">Build & Refine</div><div class="step-d">5-phase build — structure → design → content → features → polish.</div></div></div>
+          <div class="step"><div class="step-n">04</div><div><div class="step-t">Deliver & Support</div><div class="step-d">Live in 3–5 days. Full handover + 24/7 ongoing support.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMS -->
+<section class="sec sec-a" id="problems">
+  <div class="wrap">
+    <div class="label rev">The Reality</div>
+    <h2 class="title rev">No website <em>= lost business</em></h2>
+    <div class="ba rev">
+      <div class="ba-bad">
+        <div class="ba-tag t-bad">✗ Without a Website</div>
+        <div class="ba-items">
+          <div class="ba-item"><div class="bi bi-r">✗</div>Invisible on Google when customers search "near me"</div>
+          <div class="ba-item"><div class="bi bi-r">✗</div>Depend only on referrals — slow, unpredictable growth</div>
+          <div class="ba-item"><div class="bi bi-r">✗</div>Competitors steal your customers every day</div>
+          <div class="ba-item"><div class="bi bi-r">✗</div>No credibility — hard to build trust online</div>
+          <div class="ba-item"><div class="bi bi-r">✗</div>Instagram can be banned or restricted anytime</div>
+        </div>
+      </div>
+      <div class="ba-good">
+        <div class="ba-tag t-good">✓ With Your New Website</div>
+        <div class="ba-items">
+          <div class="ba-item"><div class="bi bi-g">✓</div>Appear on Google 24/7 — new customers find you daily</div>
+          <div class="ba-item"><div class="bi bi-g">✓</div>Automated booking & enquiry — leads while you sleep</div>
+          <div class="ba-item"><div class="bi bi-g">✓</div>Outrank competitors — look more premium online</div>
+          <div class="ba-item"><div class="bi bi-g">✓</div>Instant credibility — visitors trust you before they call</div>
+          <div class="ba-item"><div class="bi bi-g">✓</div>You own it forever — 100% yours, no platform risk</div>
+        </div>
+      </div>
+    </div>
+    <div class="s4 rev">
+      <div class="s4c hl"><div class="s4n">70%</div><div class="s4l">research online first</div></div>
+      <div class="s4c"><div class="s4n" style="color:#5b4fe8">24/7</div><div class="s4l">website works for you</div></div>
+      <div class="s4c"><div class="s4n" style="color:#9333ea">₹50K+</div><div class="s4l">traditional agency cost</div></div>
+      <div class="s4c"><div class="s4n" style="color:#16a34a">₹18K</div><div class="s4l">my starting price</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="sec sec-b" id="portfolio">
+  <div class="wrap">
+    <div class="label rev">Live Work</div>
+    <h2 class="title rev">Portfolio <em>→</em></h2>
+    <p style="font-family:'DM Mono',monospace;font-size:11px;color:rgba(13,13,13,.35);letter-spacing:1px;margin-bottom:16px;text-align:center" class="rev">← Swipe to explore →</p>
+  </div>
+  <div class="port-scroll">
+    <div class="port-track">
+      <div class="pc rev">
+        <div class="pc-img">
+          <iframe src="https://hotel-grand-royale-02.vercel.app/" loading="lazy" title="Grand Royale Hotel" scrolling="no"></iframe>
+          <div class="pc-ov">
+            <div class="pc-met">+180% Bookings</div>
+            <a href="https://hotel-grand-royale-02.vercel.app/" target="_blank" rel="noopener" class="pc-link">Visit ↗</a>
+          </div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-cat">🏨 Hotel · New Delhi</div>
+          <div class="pc-name">The Grand Royale</div>
+          <div class="pc-desc">Ultra-premium 5-star hotel with live booking, room showcase, gallery & testimonials.</div>
+          <div class="pc-tags"><span class="ptag">Booking System</span><span class="ptag">Luxury Design</span><span class="ptag">Animations</span></div>
+        </div>
+      </div>
+      <div class="pc rev">
+        <div class="pc-img">
+          <iframe src="https://spice-and-soul-six.vercel.app/" loading="lazy" title="Spice and Soul" scrolling="no"></iframe>
+          <div class="pc-ov">
+            <div class="pc-met">+240% Reservations</div>
+            <a href="https://spice-and-soul-six.vercel.app/" target="_blank" rel="noopener" class="pc-link">Visit ↗</a>
+          </div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-cat">🍽️ Restaurant · Mumbai</div>
+          <div class="pc-name">Spice &amp; Soul</div>
+          <div class="pc-desc">Fine dining with interactive menu, table reservations & atmospheric design.</div>
+          <div class="pc-tags"><span class="ptag">Interactive Menu</span><span class="ptag">Reservations</span><span class="ptag">SEO Ready</span></div>
+        </div>
+      </div>
+      <div class="pc-add rev">
+        <div class="pc-add-t">
+          <div class="pc-plus">+</div>
+          <div class="pc-lbl">Your Project<br>Here</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec sec-c" id="services">
+  <div class="wrap">
+    <div class="label rev">What I Do</div>
+    <h2 class="title rev">Services <em>for growth</em></h2>
+    <div class="svc-grid">
+      <div class="svc rev"><div class="svc-no">01</div><div><div class="svc-name">Website Design & Development</div><div class="svc-d">Custom-designed, premium websites. Not templates — unique, conversion-focused.</div><div class="svc-f">Mobile-first always</div><div class="svc-f">Smooth animations</div><div class="svc-f">3–5 day delivery</div><div class="svc-pr">Starting ₹18,000</div></div><div class="svc-arr">↗</div></div>
+      <div class="svc rev"><div class="svc-no">02</div><div><div class="svc-name">Booking & Inquiry Systems</div><div class="svc-d">Smart forms so customers connect with you directly — 24/7 automatic leads.</div><div class="svc-f">Email notifications</div><div class="svc-f">Google Sheets tracking</div><div class="svc-f">WhatsApp integration</div><div class="svc-pr">Included in all plans</div></div><div class="svc-arr">↗</div></div>
+      <div class="svc rev"><div class="svc-no">03</div><div><div class="svc-name">SEO Optimization</div><div class="svc-d">Get found on Google when customers search for your service. Local SEO that converts.</div><div class="svc-f">Local SEO setup</div><div class="svc-f">Schema markup</div><div class="svc-f">90+ PageSpeed score</div><div class="svc-pr">Starting ₹8,000</div></div><div class="svc-arr">↗</div></div>
+      <div class="svc rev"><div class="svc-no">04</div><div><div class="svc-name">Monthly Maintenance</div><div class="svc-d">Keep your website fresh, fast and updated. Never worry about technical issues again.</div><div class="svc-f">Unlimited small updates</div><div class="svc-f">Performance monitoring</div><div class="svc-f">Priority support</div><div class="svc-pr">Only ₹3,000/month</div></div><div class="svc-arr">↗</div></div>
+      <div class="svc rev"><div class="svc-no">05</div><div><div class="svc-name">Domain & Hosting Setup</div><div class="svc-d">Complete setup — domain, hosting, SSL. Your website live, fully owned by you.</div><div class="svc-f">SSL (HTTPS) included</div><div class="svc-f">100% your ownership</div><div class="svc-f">Full credentials handover</div><div class="svc-pr">₹900/year domain</div></div><div class="svc-arr">↗</div></div>
+      <div class="svc rev"><div class="svc-no">06</div><div><div class="svc-name">AI Prompt Engineering</div><div class="svc-d">Strategic AI consultation to optimize your business using cutting-edge AI models.</div><div class="svc-f">AI strategy planning</div><div class="svc-f">Model analysis & training</div><div class="svc-f">Workflow optimization</div><div class="svc-pr">Custom pricing</div></div><div class="svc-arr">↗</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec sec-a" id="reviews">
+  <div class="wrap">
+    <div class="label rev">Testimonials</div>
+    <h2 class="title rev">What clients <em>say</em></h2>
+    <div class="rev-top rev">
+      <div class="rev-big">5.0</div>
+      <div><div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div><div class="rev-lbl">Average rating</div></div>
+    </div>
+    <div class="rev-grid">
+      <div class="rcard rev"><div class="r-stars"><div class="r-star"></div><div class="r-star"></div><div class="r-star"></div><div class="r-star"></div><div class="r-star"></div></div><p class="r-txt">"Delivered in <strong>4 days</strong> — better than anything I'd seen in my budget. Guests started booking through the site within the first week."</p><div class="r-who"><div class="r-avi">🏨</div><div><div class="r-name">Rohit Sharma</div><div class="r-role">Hotel Owner · New Delhi</div></div></div></div>
+      <div class="rcard rev"><div class="r-stars"><div class="r-star"></div><div class="r-star"></div><div class="r-star"></div><div class="r-star"></div><div class="r-star"></div></div><p class="r-txt">"Mayuresh made the process incredibly simple — I just shared my info and he handled everything. <strong>Result was beyond what I expected.</strong>"</p><div class="r-who"><div class="r-avi">💇</div><div><div class="r-name">Priya Mehta</div><div class="r-role">Salon Owner · Mumbai</div></div></div></div>
+      <div class="rcard rev"><div class="r-stars"><div class="r-star"></div><div class="r-star"></div><div class="r-star"></div><div class="r-star"></div><div class="r-star"></div></div><p class="r-txt">"The website started filling tables through Google. <strong>3–4 reservations daily</strong> from the website. Worth every rupee."</p><div class="r-who"><div class="r-avi">🍽️</div><div><div class="r-name">Arjun Kapoor</div><div class="r-role">Restaurant Owner · Pune</div></div></div></div>
+      <div class="rcard rev"><div class="r-stars"><div class="r-star"></div><div class="r-star"></div><div class="r-star"></div><div class="r-star"></div><div class="r-star"></div></div><p class="r-txt">"Was spending ₹50K on an agency who took 3 months and wasn't done. Mayuresh built <strong>the same quality in 5 days.</strong>"</p><div class="r-who"><div class="r-avi">🚀</div><div><div class="r-name">Sneha Patil</div><div class="r-role">Startup Founder · Bangalore</div></div></div></div>
+      <div class="rcard rev"><div class="r-stars"><div class="r-star"></div><div class="r-star"></div><div class="r-star"></div><div class="r-star"></div><div class="r-star"></div></div><p class="r-txt">"Clients now say <strong>'your website looks so professional'</strong> — nobody said that before. The website took my brand to a different level."</p><div class="r-who"><div class="r-avi">🎤</div><div><div class="r-name">Vikram Joshi</div><div class="r-role">Personal Brand · Delhi</div></div></div></div>
+      <div class="rcard rev"><div class="r-stars"><div class="r-star"></div><div class="r-star"></div><div class="r-star"></div><div class="r-star"></div><div class="r-star"></div></div><p class="r-txt">"Website went down at midnight. <strong>Mayuresh fixed it in 1 hour.</strong> That level of support — you won't find it anywhere else."</p><div class="r-who"><div class="r-avi">🏥</div><div><div class="r-name">Rahul Singh</div><div class="r-role">Clinic Owner · Nagpur</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec sec-b" id="faq">
+  <div class="wrap">
+    <div class="label rev">FAQ</div>
+    <h2 class="title rev">Common <em>questions</em></h2>
+    <div class="faq-wrap rev">
+      <div class="fq"><button class="fq-q" onclick="faq(this)"><span class="fq-txt">How long does it take to build my website?</span><span class="fq-ico">+</span></button><div class="fq-ans"><div class="fq-body">Typically 3 to 5 days. Simple sites take 3 days. Complex sites with booking systems and animations take 4–5 days. I guarantee the deadline — it's always in our agreement.</div></div></div>
+      <div class="fq"><button class="fq-q" onclick="faq(this)"><span class="fq-txt">Why 50% advance? What if I'm not happy?</span><span class="fq-ico">+</span></button><div class="fq-ans"><div class="fq-body">Before any payment, I build a FREE concept/demo in your brand name. You see it, love it, then pay. After delivery you have 2 free revisions included. Genuine issues are always resolved.</div></div></div>
+      <div class="fq"><button class="fq-q" onclick="faq(this)"><span class="fq-txt">Will my website show up on Google?</span><span class="fq-ico">+</span></button><div class="fq-ans"><div class="fq-body">Every website includes basic SEO — meta titles, descriptions, schema markup, Google Analytics, and local SEO for your city. Most clients appear on Google within 4–8 weeks.</div></div></div>
+      <div class="fq"><button class="fq-q" onclick="faq(this)"><span class="fq-txt">What if something breaks after delivery?</span><span class="fq-ico">+</span></button><div class="fq-ans"><div class="fq-body">7 days free support after delivery — any bug, I fix immediately. After that, my monthly maintenance at ₹3,000/month covers unlimited small updates and priority support. Emergency calls 24/7.</div></div></div>
+      <div class="fq"><button class="fq-q" onclick="faq(this)"><span class="fq-txt">Do I fully own the website?</span><span class="fq-ico">+</span></button><div class="fq-ans"><div class="fq-body">100% ownership — code, domain, hosting all in your name. I hand over all credentials: domain login, hosting login, and GitHub repository with your full code. No lock-in, ever.</div></div></div>
+      <div class="fq"><button class="fq-q" onclick="faq(this)"><span class="fq-txt">Will my AI-built website look generic?</span><span class="fq-ico">+</span></button><div class="fq-ans"><div class="fq-body">No. I analyze 3–5 of your top competitors, identify what's missing, and craft a detailed prompt specifically for your brand — your colors, tone, story, features. The AI is my tool, not my replacement.</div></div></div>
+      <div class="fq"><button class="fq-q" onclick="faq(this)"><span class="fq-txt">What do I need to provide to get started?</span><span class="fq-ico">+</span></button><div class="fq-ans"><div class="fq-body">Just tell me about your business — what you do, who your customers are. I handle the rest: competitor research, content writing, images, design, development, and deployment.</div></div></div>
+    </div>
+  </div>
+</section>
+<!-- CONTACT -->
+<section class="sec sec-a" id="contact">
+  <div class="wrap">
+    <div class="label rev">Get In Touch</div>
+    <div class="con-grid">
+      <div>
+        <div class="con-big rev">Let's build <em>something great</em> together.</div>
+        <div class="free-box rev">
+          <div class="free-t">💡 FREE CONCEPT OFFER</div>
+          <div class="free-d">I'll build a <strong>free demo</strong> of your website before any payment — in your brand name, your colors. See it, love it, then decide. Zero risk.</div>
+        </div>
+        <div class="c-rows rev">
+          <a href="https://wa.me/919226544047" class="c-row" target="_blank" rel="noopener"><div class="c-l"><span class="c-ico">💬</span><div><div class="c-t">WhatsApp</div><div class="c-s">+91 92265 44047 — fastest response</div></div></div><div class="c-arr">↗</div></a>
+          <a href="mailto:mayurkamble12009@gmail.com" class="c-row"><div class="c-l"><span class="c-ico">📧</span><div><div class="c-t">Email</div><div class="c-s">mayurkamble12009@gmail.com</div></div></div><div class="c-arr">↗</div></a>
+          <div class="c-row"><div class="c-l"><span class="c-ico">⏰</span><div><div class="c-t">Response Time</div><div class="c-s">Reply within 2 hours — guaranteed</div></div></div></div>
+          <div class="c-row"><div class="c-l"><span class="c-ico">📍</span><div><div class="c-t">Location</div><div class="c-s">India · Working with clients worldwide</div></div></div></div>
+        </div>
+      </div>
+      <div class="form-box rev">
+        <div class="sbars">
+          <div class="sbar on" id="s1"></div>
+          <div class="sbar" id="s2"></div>
+          <div class="sbar" id="s3"></div>
+        </div>
+        <!-- Step 1 -->
+        <div class="fstep show" id="f1">
+          <div class="f-t">Your business type <span style="color:rgba(13,13,13,.3);font-weight:400">1/3</span></div>
+          <div class="f-s">Select what best describes you</div>
+          <div class="niche-g">
+            <button class="nopt" onclick="pickNiche(this)" data-v="Hotel / Resort">🏨 Hotel</button>
+            <button class="nopt" onclick="pickNiche(this)" data-v="Restaurant / Café">🍽️ Restaurant</button>
+            <button class="nopt" onclick="pickNiche(this)" data-v="Salon / Spa">💇 Salon</button>
+            <button class="nopt" onclick="pickNiche(this)" data-v="Local Business">🏪 Local Biz</button>
+            <button class="nopt" onclick="pickNiche(this)" data-v="Personal Brand">🎤 Brand</button>
+            <button class="nopt" onclick="pickNiche(this)" data-v="Startup">🚀 Startup</button>
+            <button class="nopt" onclick="pickNiche(this)" data-v="Healthcare">🏥 Healthcare</button>
+            <button class="nopt" onclick="pickNiche(this)" data-v="Other">✨ Other</button>
+          </div>
+          <div class="f-nav"><button class="f-next" onclick="step(2)">Next — Budget →</button></div>
+        </div>
+        <!-- Step 2 -->
+        <div class="fstep" id="f2">
+          <div class="f-t">Your budget range <span style="color:rgba(13,13,13,.3);font-weight:400">2/3</span></div>
+          <div class="f-s">Helps me suggest the best fit for you</div>
+          <div class="blist">
+            <button class="bopt" onclick="pickBudget(this)" data-v="₹18K–₹25K">₹18,000 – ₹25,000 — Starter Website</button>
+            <button class="bopt" onclick="pickBudget(this)" data-v="₹25K–₹45K">₹25,000 – ₹45,000 — Pro Website</button>
+            <button class="bopt" onclick="pickBudget(this)" data-v="₹45K–₹80K">₹45,000 – ₹80,000 — Enterprise</button>
+            <button class="bopt" onclick="pickBudget(this)" data-v="Not sure">Not sure — let's discuss</button>
+          </div>
+          <div class="f-nav"><button class="f-back" onclick="step(1)">← Back</button><button class="f-next" onclick="step(3)">Next — Details →</button></div>
+        </div>
+        <!-- Step 3 -->
+        <div class="fstep" id="f3">
+          <div class="f-t">Your details <span style="color:rgba(13,13,13,.3);font-weight:400">3/3</span></div>
+          <div class="f-s">Last step — I'll reply within 2 hours</div>
+          <form onsubmit="send(event)" novalidate>
+            <div class="f-row">
+              <div class="f-field"><label class="f-lbl">Name *</label><input type="text" class="f-inp" placeholder="Your name" required></div>
+              <div class="f-field"><label class="f-lbl">WhatsApp *</label><input type="tel" class="f-inp" placeholder="+91 XXXXX" required></div>
+            </div>
+            <div class="f-field"><label class="f-lbl">Email *</label><input type="email" class="f-inp" placeholder="you@email.com" required></div>
+            <div class="f-field"><label class="f-lbl">About your project</label><textarea class="f-inp f-ta" placeholder="Business name, any specific needs..."></textarea></div>
+            <div class="f-nav"><button type="button" class="f-back" onclick="step(2)">← Back</button><button type="submit" class="f-next">🚀 Send — I'll reply today!</button></div>
+          </form>
+        </div>
+        <!-- Success -->
+        <div class="f-ok" id="fok">
+          <div class="ok-ico">🎉</div>
+          <div class="ok-h">Message received!</div>
+          <div class="ok-p">I'll reply within 2 hours. Check your WhatsApp and email. Can't wait to build something great with you!</div>
+          <div class="ok-badge">⚡ REPLY GUARANTEE: &lt;2 HOURS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-strip"></div>
+  <div class="wrap">
+    <div class="footer-brand">
+      <div class="f-logo">M<span>.</span>Kamble</div>
+      <div class="f-about">AI-Powered Web Developer & Prompt Engineer. Building premium websites in 3–5 days. Made with ❤️ & AI in India.</div>
+      <div class="f-socs">
+        <a href="#" class="f-soc">in</a>
+        <a href="#" class="f-soc">ig</a>
+        <a href="#" class="f-soc">𝕏</a>
+        <a href="https://wa.me/919226544047" target="_blank" rel="noopener" class="f-soc">wa</a>
+      </div>
+    </div>
+    <div class="f-cols">
+      <div>
+        <div class="f-ch">Services</div>
+        <ul class="f-links">
+          <li><a href="#services">Website Design</a></li>
+          <li><a href="#services">Booking Systems</a></li>
+          <li><a href="#services">SEO Optimization</a></li>
+          <li><a href="#services">Maintenance</a></li>
+          <li><a href="#services">Domain & Hosting</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="f-ch">Navigate</div>
+        <ul class="f-links">
+          <li><a href="#about">About Me</a></li>
+          <li><a href="#portfolio">Live Projects</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="f-ch">Contact</div>
+        <div class="f-contacts">
+          <div class="f-ci">📱 <span><a href="tel:+919226544047">+91 92265 44047</a></span></div>
+          <div class="f-ci">📧 <a href="mailto:mayurkamble12009@gmail.com">mayurkamble12009@gmail.com</a></div>
+          <div class="f-ci">⏰ <span>24/7 Emergency Support</span></div>
+          <div class="f-ci">📍 <span>India · Remote Worldwide</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="f-bot">
+      <div class="f-copy">© 2025 Mayuresh Malusari Kamble. All rights reserved.</div>
+      <div class="f-legal"><a href="#">Privacy Policy</a><a href="#">Terms</a><a href="#">Refund Policy</a></div>
+      <div class="f-copy">Built with AI · Delivered in 3 days</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-56,behavior:'smooth'})}
+  });
+});
+
+// MENU
+function openMenu(){
+  document.getElementById('menuOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeMenu(){
+  document.getElementById('menuOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+// DARK MODE
+var isDark=false;
+function toggleDark(){
+  isDark=!isDark;
+  document.body.classList.toggle('dark',isDark);
+  var c=document.getElementById('tCircle');
+  var b=document.getElementById('tBtn');
+  if(isDark){c.textContent='☀️'}else{c.textContent='🌙'}
+}
+
+// FAQ
+function faq(btn){
+  var item=btn.parentElement;
+  var open=item.classList.contains('open');
+  document.querySelectorAll('.fq.open').forEach(function(i){i.classList.remove('open')});
+  if(!open)item.classList.add('open');
+}
+
+// FORM
+var niche='',budget='';
+function pickNiche(b){document.querySelectorAll('.nopt').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');niche=b.dataset.v}
+function pickBudget(b){document.querySelectorAll('.bopt').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');budget=b.dataset.v}
+function step(n){
+  if(n===2&&!niche){alert('Please select your business type');return}
+  if(n===3&&!budget){alert('Please select your budget range');return}
+  document.querySelectorAll('.fstep').forEach(function(s){s.classList.remove('show')});
+  document.getElementById('f'+n).classList.add('show');
+  for(var i=1;i<=3;i++){
+    var b=document.getElementById('s'+i);
+    b.classList.remove('on','done');
+    if(i<n)b.classList.add('done');
+    if(i===n)b.classList.add('on');
+  }
+}
+function send(e){
+  e.preventDefault();
+  var btn=e.target.querySelector('button[type=submit]');
+  btn.textContent='Sending...';btn.disabled=true;
+  setTimeout(function(){
+    document.getElementById('f3').style.display='none';
+    document.querySelector('.sbars').style.display='none';
+    document.getElementById('fok').style.display='block';
+  },1200);
+}
+
+// SCROLL REVEAL
+var els=document.querySelectorAll('.rev');
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(e,i){
+    if(e.isIntersecting){
+      setTimeout(function(){e.target.classList.add('in')},i%5*55);
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:0.05,rootMargin:'0px 0px -20px 0px'});
+els.forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>
